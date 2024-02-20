@@ -6,7 +6,7 @@ const path = require("path");
 const tenderRoutes = require("./Routes/tender.routes.js");
 const newsRoutes = require("./Routes/news.routes.jsx");
 const router = require("./Routes/index"); // Import the router
-
+const healthTipRoutes = require("./Routes/healthtip.routes");
 // CORS setup
 const corsOptions = {
   origin: process.env.FRONTEND_URL,
@@ -23,6 +23,7 @@ app.use(express.static("public"));
 app.use(express.json());
 app.use("/api", tenderRoutes); // Use /api as the base path
 app.use("/api", newsRoutes); // Use /api as the base path for news routes
+app.use("/api", healthTipRoutes);
 app.use("/", router); // If you have additional routes
 
 // Start the server
