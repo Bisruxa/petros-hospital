@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import newsService from "../../../../services/news.service"; // Adjust path if necessary
+import newsService from "../../../../Services/news.service"; // Adjust path if necessary
 import classes from "./EditNewsForm.module.css"; // Adjust path if necessary
 
 const EditNewsForm = () => {
@@ -12,7 +12,7 @@ const EditNewsForm = () => {
     news_detail: "",
     news_description: "",
     news_link: "",
-    news_image_link: "",
+    news_image: "",
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -24,12 +24,13 @@ const EditNewsForm = () => {
       try {
         const response = await newsService.getNewsById(news_id); // Fetch the news details by ID
         const news = response.data;
+        console.log('news',news)
         setFormData({
           news_title: news.news_title || "",
           news_detail: news.news_detail || "",
           news_description: news.news_description || "",
           news_link: news.news_link || "",
-          news_image_link: news.news_image_link || "",
+          news_image: news.news_image_link || "",
         });
       } catch (err) {
         setError("Failed to fetch news details.");
@@ -51,7 +52,6 @@ const EditNewsForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const response = await newsService.updateNews(news_id, formData);
 
@@ -75,7 +75,7 @@ const EditNewsForm = () => {
   if (loading) {
     return <p>Loading...</p>;
   }
-
+  console.log(formData);
   return (
     <form onSubmit={handleSubmit} className={classes.formContainer}>
       <h2>Edit News</h2>
@@ -115,11 +115,11 @@ const EditNewsForm = () => {
         className={classes.inputField}
       />
       <input
-        type="text"
-        name="news_image_link"
-        value={formData.news_image_link}
+        type="file"
+        name="news_image"
+        // value={formData.news_image_link}
         onChange={handleChange}
-        placeholder="Image URL"
+        // placeholder="Image URL"
         className={classes.inputField}
       />
       <button type="submit" className={classes.submitButton}>

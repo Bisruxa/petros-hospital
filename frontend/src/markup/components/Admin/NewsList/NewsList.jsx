@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import newsService from "../../../../services/news.service"; // Adjust path if necessary
+import newsService from "../../../../Services/news.service"; // Adjust path if necessary
 import classes from "./NewsList.module.css";
 import { format } from "date-fns"; // Import the 'format' function from date-fns
 const api_url = import.meta.env.VITE_API_URL;
