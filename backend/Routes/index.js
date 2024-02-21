@@ -6,6 +6,7 @@ const router = express.Router();
 const installRouter = require("./install.routes");
 // Import the jobs router
 const jobsRouter = require("./jobs.routes.jsx");
+const healthtipRouter = require("./healthtip.routes");
 const applicantRouter = require("./applicant.routes");
 router.use(applicantRouter);
 // Add the install router to the main router
@@ -16,5 +17,6 @@ router.use(jobsRouter);
 const newsRoutes = require("./news.routes.jsx");
 // Add the news routes to the main router
 router.use(newsRoutes);
+router.use(healthtipRouter);
 // Export the router
 module.exports = router;
