@@ -1,9 +1,20 @@
 /* eslint-disable no-unused-vars */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import "./adminMenu.css";
+import { useAuth } from '../../../../contexts/AuthContext';
 
 function AdminMenu() {
+  const [role, setRole] = useState("");
+  const { user } = useAuth();
+  useEffect(() => {
+     const token = user ? user.token : null;
+     if (token) {
+       setRole(user.role);
+     }else{
+       setRole("");
+     }
+   }, []);
   return (
     <div>
       <div className="admin-menu">
@@ -20,28 +31,27 @@ function AdminMenu() {
         <Link to="/admin/news" className="list-group-item">
           List of News
         </Link>
- <Link to="/admin/add-healthtip" className="list-group-item">
-          Add Health tip
-        </Link>
-        <Link to="/admin/healthtiplist" className="list-group-item">
-          List of Health tip
-        </Link>
-        <Link to="/admin/add-job" className="list-group-item" >
+
+        <Link to="/admin-dashboard/add-vacancy" className="list-group-item">
           Job Post
         </Link>
         <Link
-          to="/admin/joblist"
+          to="/admin-dashboard/list-of-vacancies"
           className="list-group-item"
         >
           List of Jobs
         </Link>
+        <Link to="/admin-dashboard/applicationform" className="list-group-item">
+          Application
+        </Link>
+        {role === "admin" && (
         <Link to="/admin/applicant" className="list-group-item">
           List of Applicants
         </Link>
-       {/* <Link to="/add-tender" className="list-group-item">
-  Add Tender
-</Link> */}
-
+        )}
+        <Link to="/admin-dashboard/add-tender" className="list-group-item">
+          Add Tender
+        </Link>
       </div>
     </div>
   );
