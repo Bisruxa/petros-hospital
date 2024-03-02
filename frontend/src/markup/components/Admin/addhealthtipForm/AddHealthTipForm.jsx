@@ -1,40 +1,42 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import healthTipService from "../../../../Services/healthtip.service.js"; // Adjust the path if necessary
-import classes from "./AddHealthTipForm.module.css"; // Adjust the path if necessary
-import { useAuth } from "../../../../contexts/AuthContext"; // Adjust the path if necessary
+import healthTipService from "../../../../Services/healthtip.service"; // Adjust path if necessary
+import classes from "./AddHealthTipForm.module.css";
+import { useAuth } from "../../../../contexts/AuthContext";
 
 const AddHealthTipForm = () => {
-  const { user } = useAuth();
-  const token = user ? user.token : null;
-  const navigate = useNavigate();
-
   // State variables for the form
   const [healthTipTitle, setHealthTipTitle] = useState("");
   const [healthTipDetail, setHealthTipDetail] = useState("");
   const [healthTipDescription, setHealthTipDescription] = useState("");
   const [healthTipLink, setHealthTipLink] = useState("");
-  const [healthTipVideoLink, setHealthTipVideoLink] = useState("");
   const [healthTipImageLink, setHealthTipImageLink] = useState(null);
+  const [healthTipVideoLink, setHealthTipVideoLink] = useState(""); // Video Link state
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-
-  // Handle form submission
+  const navigate = useNavigate();
+const { user } = useAuth();
+const token = user ? user.token : null;
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Prepare FormData for sending the form data, including the image
     const formData = new FormData();
     formData.append("health_tip_title", healthTipTitle);
     formData.append("health_tip_detail", healthTipDetail);
     formData.append("health_tip_description", healthTipDescription);
     formData.append("health_tip_link", healthTipLink);
-    formData.append("health_tip_video_link", healthTipVideoLink);
+    formData.append("health_tip_video_link", healthTipVideoLink); // Add video link
+
     if (healthTipImageLink) {
       formData.append("health_tip_image", healthTipImageLink);
     }
 
     try {
+      // Call the service to add the health tip
       const response = await healthTipService.createHealthTip(formData, token);
+      console.log("response", response);
       if (response.error) {
         setError(response.error);
         setSuccess("");
@@ -42,23 +44,22 @@ const AddHealthTipForm = () => {
         setSuccess("Health Tip added successfully!");
         setError("");
 
-        // Reset form fields
+        // Reset the form fields
         setHealthTipTitle("");
         setHealthTipDetail("");
         setHealthTipDescription("");
         setHealthTipLink("");
-        setHealthTipVideoLink("");
         setHealthTipImageLink(null);
+        setHealthTipVideoLink(""); // Reset video link
 
-        // Navigate to the health tip list page after 2 seconds
+        // Redirect after a short delay
         setTimeout(() => {
-          navigate("/admin/healthtiplist"); // Navigate to the list of health tips
+          navigate("/admin/health-tips");
         }, 2000);
       }
     } catch (err) {
-      console.error("Error creating health tip:", err);
+      console.error("Error submitting health tip:", err);
       setError("Something went wrong while adding the health tip.");
-      setSuccess(""); // Clear success message if there's an error
     }
   };
 
@@ -68,6 +69,7 @@ const AddHealthTipForm = () => {
       {error && <div className={classes.errorMessage}>{error}</div>}
       {success && <div className={classes.successMessage}>{success}</div>}
 
+      {/* Title Input */}
       <input
         type="text"
         placeholder="Health Tip Title"
@@ -77,6 +79,7 @@ const AddHealthTipForm = () => {
         required
       />
 
+      {/* Detail Textarea */}
       <textarea
         placeholder="Health Tip Detail"
         value={healthTipDetail}
@@ -85,6 +88,7 @@ const AddHealthTipForm = () => {
         required
       />
 
+      {/* Description Textarea */}
       <textarea
         placeholder="Health Tip Description"
         value={healthTipDescription}
@@ -92,27 +96,33 @@ const AddHealthTipForm = () => {
         className={classes.textareaField}
       />
 
+      {/* Link Input */}
       <input
-        type="url"
+        type="text"
         placeholder="Health Tip Link"
         value={healthTipLink}
         onChange={(e) => setHealthTipLink(e.target.value)}
         className={classes.inputField}
       />
 
+      {/* Video Link Input */}
       <input
-        type="url"
-        placeholder="Health Tip Video Link"
+        type="text"
+        placeholder="Health Tip Video Link (optional)"
         value={healthTipVideoLink}
         onChange={(e) => setHealthTipVideoLink(e.target.value)}
         className={classes.inputField}
       />
 
+      {/* Image Upload */}
       <input
         type="file"
+        accept="image/*"
         onChange={(e) => setHealthTipImageLink(e.target.files[0])}
+        className={classes.inputField}
       />
 
+      {/* Submit Button */}
       <button type="submit" className={classes.submitButton}>
         Add Health Tip
       </button>

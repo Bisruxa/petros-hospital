@@ -22,6 +22,7 @@ import EditJobForm from "../components/Admin/JobsEditForm/EditJobForm.jsx";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import AdminManagement from "../pages/Admin/AdminManagement.jsx";
 import AddAdmin from "../pages/Admin/AddAdmin.jsx";
+import JobsListPage from "../components/Admin/JobList/JobList.jsx";
 
 const AdminRoute = () => {
 
@@ -71,6 +72,7 @@ const AdminRoute = () => {
         className="w-100 gradientCustom px-3 d-flex align-items-center justify-content-between"
       >
         <div>
+
           <Link to="/">
             <img src={logo} className="logo" alt="Logo" />
           </Link>
@@ -111,6 +113,7 @@ const AdminRoute = () => {
           </div>
         </div>
 
+
         {/* Main Content Area */}
         <div
           className="col-md-9 admin-right-side p-0"
@@ -127,6 +130,7 @@ const AdminRoute = () => {
               <Route path="/admins" element={<AdminManagement />} />
               <Route path="/new" element={<AddAdmin />} />
 
+
               <Route path="/applicant" element={<Applicants />} />
               <Route path="/applicant/:id" element={<ApplicantDetails />} />
               <Route path="/add-news" element={<AddNews />} />
@@ -135,10 +139,11 @@ const AdminRoute = () => {
               <Route path="/add-healthtip" element={<AddHealthTipForm />} />
               <Route path="/healthtipList" element={<HealthTipList />} />
               <Route
-                path="/healthtiplist/edit/:health_tip_id"
+                path="/healthtip/edit/:healthtip_id"
                 element={<EditHealthTip />}
               />
               <Route path="/add-job" element={<AddJobForm />} />
+              <Route path="/all-job" element={<JobsListPage/>} />
               <Route path="/job/edit/:job_id" element={<EditJobForm />} />
             </Routes>
           </div>
