@@ -80,9 +80,16 @@ CREATE TABLE IF NOT EXISTS `Applicant` (
 CREATE TABLE IF NOT EXISTS `video_embeds` (
     `video_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `title` VARCHAR(255) NOT NULL,         
-    `description` TEXT,                    
+    -- `description` TEXT,                    
     `video_link` VARCHAR(255) NOT NULL,   
-    `thumbnail_link` VARCHAR(255),      
+    -- `thumbnail_link` VARCHAR(255),      
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP 
 ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Insert default video link
+INSERT INTO `video_embeds` (`title`, `video_link`)
+VALUES 
+    ('test', 'https://www.youtube.com/watch?v=T8VqfQACMbM&t=511s')
+ON DUPLICATE KEY UPDATE 
+    `video_link` = VALUES(`video_link`);
