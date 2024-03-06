@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS `Users` (
     `role` VARCHAR(50) NOT NULL,
     `active_status` TINYINT(1) NOT NULL DEFAULT 1,
     `added_date` DATETIME DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- Insert default admin user
 INSERT INTO `Users` (`username`, `email`, `password_hashed`, `role`)
@@ -16,7 +16,6 @@ VALUES
 ON DUPLICATE KEY UPDATE 
     `password_hashed` = VALUES(`password_hashed`), 
     `role` = VALUES(`role`);
-
 
 -- Create News Table
 CREATE TABLE IF NOT EXISTS `News` (
@@ -28,21 +27,22 @@ CREATE TABLE IF NOT EXISTS `News` (
     `news_image_link` VARCHAR(255),
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- Create Health Tips Table
 CREATE TABLE IF NOT EXISTS `Health_Tips` (
     `health_tip_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `health_tip_title` VARCHAR(255) NOT NULL,
-    `health_tip_description` TEXT NOT NULL,
     `health_tip_detail` VARCHAR(255),
-    `image_link` VARCHAR(255),
-    `video_link` VARCHAR(255),
+    `health_tip_description` TEXT NOT NULL,
+    `health_tip_link` VARCHAR(255),
+    `health_tip_video_link` VARCHAR(255),
+    `health_tip_image` VARCHAR(255),
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-
+-- Create Vacancy Table
 CREATE TABLE IF NOT EXISTS `Vacancy` (
     `vacancy_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `job_title` VARCHAR(255) NOT NULL,
@@ -57,8 +57,9 @@ CREATE TABLE IF NOT EXISTS `Vacancy` (
     `deadline` DATE NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+-- Create Applicant Table
 CREATE TABLE IF NOT EXISTS `Applicant` ( 
     `id` INT AUTO_INCREMENT PRIMARY KEY, 
     `vacancy_id` INT NOT NULL,
@@ -73,16 +74,15 @@ CREATE TABLE IF NOT EXISTS `Applicant` (
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
     FOREIGN KEY (vacancy_id) REFERENCES Vacancy(vacancy_id)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-
--- Create the video_embeds table
+-- Create the video_embeds Table
 CREATE TABLE IF NOT EXISTS `video_embeds` (
     `video_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    -- `title` VARCHAR(255) NOT NULL,         
-    -- `description` TEXT,                    
+    `title` VARCHAR(255) NOT NULL,         
+    `description` TEXT,                    
     `video_link` VARCHAR(255) NOT NULL,   
-    -- `thumbnail_link` VARCHAR(255),      
+    `thumbnail_link` VARCHAR(255),      
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP 
-) ENGINE=InnoDB;
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

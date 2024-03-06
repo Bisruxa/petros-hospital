@@ -23,7 +23,7 @@ const News = () => {
         }));
         setNewsList(newsData);
       } catch (err) {
-        setError("Failed to fetch news data.");
+        setError("Failed to fetch news data!");
       }
     };
 
@@ -50,7 +50,7 @@ const News = () => {
         {error && <p className={styles.errorMessage}>{error}</p>}
         <div className={styles.row}>
           {newsList.length === 0 ? (
-            <p>No news available.</p>
+            <p>No news available!</p>
           ) : (
             newsList.map((news) => (
               <div key={news.news_id} className={styles.postItem}>
@@ -67,6 +67,7 @@ const News = () => {
                     title={`http://localhost:5173/newsDetails/${news.news_id}`} // Display URL on hover
                   />
                 </div>
+                
                 <div className={styles.content}>
                   <a className={styles.category} href={news.categoryLink}>
                     {news.category}
