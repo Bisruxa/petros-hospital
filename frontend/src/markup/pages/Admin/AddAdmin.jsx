@@ -1,8 +1,10 @@
+/* eslint-disable no-unused-vars */
 import axios from "axios";
+// eslint-disable-next-line no-unused-vars
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { updatePasswordSchema } from "../../../Schemas/validationSchemas";
-const api_url = import.meta.env.VITE_API_URL;
+
 // Password validation schema
 
 const AddAdmin = () => {
@@ -50,7 +52,7 @@ const AddAdmin = () => {
       }
 
       // Simulate an API call
-      await axios.post(`${api_url}/api/user`, formData);
+      await axios.post("http://localhost:3001/api/user", formData);
 
       setSuccess("User added successfully!");
       setTimeout(() => {
@@ -147,7 +149,9 @@ const AddAdmin = () => {
                 <option value="HR">HR</option>
                 <option value="HE">Health Literacy</option>
                 <option value="Comm">Communication</option>
+                <option value="Comm">CPD Traning</option>
               </select>
+           
             </div>
 
             <div className="mb-3 form-check">
