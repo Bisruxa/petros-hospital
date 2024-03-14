@@ -1,25 +1,34 @@
-const cpd_NewsService = require("../Services/cpd_news.service");
+const cpdNewsService = require("../Services/cpd_news.service");
 
 const createCpdNews = async (req, res) => {
-  const { newsTitle, newsDescription, expiryDate } = req.body;
-
-  if (!newsTitle || !newsDescription) {
-    return res.status(400).json({ error: "Title and description are required" });
-  }
-
   try {
-    const news = await cpd_NewsService.createCpdNews({ newsTitle, newsDescription, expiryDate });
-    return res.status(201).json(news);
+    const { news_title, news_description, expiry_date } = req.body;
+
+    if (!news_title || !news_description) {
+      return res.status(400).json({ error: "Title and description are required" });
+    }
+
+    const newsData = {
+      newsTitle: news_title,
+      newsDescription: news_description,
+      expiryDate: expiry_date
+    };
+
+    const result = await cpdNewsService.createCpdNews(newsData);
+
+    res.status(201).json({
+      message: "CPD News created successfully",
+      data: result
+    });
   } catch (err) {
-    console.error("Error creating CPD news:", err);
-    return res.status(500).json({ error: "Internal Server Error" });
+    res.status(500).json({ error: err.message });
   }
 };
 
 const getCpdNewsById = async (req, res) => {
   try {
     const newsId = req.params.id;
-    const news = await cpd_NewsService.getCpdNewsById(newsId);
+    const news = await cpdNewsService.getCpdNewsById(newsId);
     
     if (!news) {
       return res.status(404).json({ error: "CPD News not found" });
@@ -33,7 +42,7 @@ const getCpdNewsById = async (req, res) => {
 
 const getAllCpdNews = async (req, res) => {
   try {
-    const newsList = await cpd_NewsService.getAllCpdNews();
+    const newsList = await cpdNewsService.getAllCpdNews();
     
     if (!newsList) {
       return res.status(400).json({ error: "Failed to fetch CPD news entries!" });
@@ -57,7 +66,7 @@ const updateCpdNews = async (req, res) => {
       return res.status(400).json({ error: "Title and description are required" });
     }
 
-    const existingNews = await cpd_NewsService.getCpdNewsById(newsId);
+    const existingNews = await cpdNewsService.getCpdNewsById(newsId);
     if (!existingNews) {
       return res.status(404).json({ error: "CPD News not found" });
     }
@@ -68,7 +77,7 @@ const updateCpdNews = async (req, res) => {
       expiryDate: expiry_date
     };
 
-    const result = await cpd_NewsService.updateCpdNews(newsId, updatedData);
+    const result = await cpdNewsService.updateCpdNews(newsId, updatedData);
 
     if (!result) {
       return res.status(404).json({ error: "Failed to update CPD news" });
@@ -86,7 +95,7 @@ const updateCpdNews = async (req, res) => {
 const deleteCpdNews = async (req, res) => {
   try {
     const newsId = req.params.id;
-    const result = await cpd_NewsService.deleteCpdNews(newsId);
+    const result = await cpdNewsService.deleteCpdNews(newsId);
 
     if (!result) {
       return res.status(404).json({ error: "CPD News not found" });

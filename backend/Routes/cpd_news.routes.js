@@ -8,7 +8,7 @@ router.post(
   "/api/cpd-news",
   [
     authMiddleware.verifyToken,
-    authMiddleware.checkRoles(["superadmin", "Admin", "CPD"])
+    authMiddleware.checkRoles(["superadmin", "Admin", "Comm"])
   ],
   cpdNewsController.createCpdNews
 );
@@ -20,7 +20,7 @@ router.put(
   "/api/cpd-news/:id",
   [
     authMiddleware.verifyToken,
-    authMiddleware.checkRoles(["superadmin", "Admin", "CPD"])
+    authMiddleware.checkRoles(["superadmin", "Admin", "Comm"])
   ],
   cpdNewsController.updateCpdNews
 );
@@ -29,7 +29,7 @@ router.delete(
   "/api/cpd-news/:id",
   [
     authMiddleware.verifyToken,
-    authMiddleware.checkRoles(["superadmin", "Admin", "CPD"])
+    authMiddleware.checkRoles(["superadmin", "Admin", "Comm"])
   ],
   cpdNewsController.deleteCpdNews
 );
