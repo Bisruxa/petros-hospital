@@ -13,12 +13,14 @@ const userRouter = require("./user.routes");
 // Import the news router
 const newsRoutes = require("./news.routes");
 const cpdRoute = require("./cpd.routes");
+const cpdScheduleRoute = require("./cpdSchedule.routes");
 // Import the video router
 const videoRouter = require("./videos.routes");
 // Use the routers in the main router
 router.use(loginRouter);
 router.use(userRouter);
 router.use(cpdRoute);
+router.use(cpdScheduleRoute);
 router.use(applicantRouter);
 // Add the install router to the main router
 router.use(installRouter);
