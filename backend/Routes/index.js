@@ -12,15 +12,13 @@ const loginRouter = require("./logIn.routes");
 const userRouter = require("./user.routes");
 // Import the news router
 const newsRoutes = require("./news.routes");
+const cpdRoute = require("./cpd.routes");
 // Import the video router
 const videoRouter = require("./videos.routes");
-// Import the trainees info router
-const traineesInfoRouter = require("./trainees_info.routes");
-// Import the cpd news router
-const cpdNewsRouter = require("./cpd_news.routes");
 // Use the routers in the main router
 router.use(loginRouter);
 router.use(userRouter);
+router.use(cpdRoute);
 router.use(applicantRouter);
 // Add the install router to the main router
 router.use(installRouter);
@@ -32,12 +30,6 @@ router.use(newsRoutes);
 router.use(videoRouter);
 // Add the health tip routes to the main router
 router.use(healthtipRouter);
-// Add the trainees info routes to the main router
-router.use(traineesInfoRouter);
-// Add the cpd news routes to the main router
-router.use(cpdNewsRouter);
-
-
 
 // Export the router to be used in the main application file
 module.exports = router;

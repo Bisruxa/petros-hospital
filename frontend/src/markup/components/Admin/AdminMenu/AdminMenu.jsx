@@ -6,8 +6,7 @@ import { useAuth } from "../../../../contexts/AuthContext";
 
 function AdminMenu() {
   const [role, setRole] = useState("");
-  const { user } = useAuth();
-
+  const { user, privileges } = useAuth();
   useEffect(() => {
     const token = user ? user.token : null;
     if (token) {
@@ -20,11 +19,13 @@ function AdminMenu() {
   // Helper functions for role-based visibility
   const isSuperAdmin = role === "superadmin";
   const isAdminOrHigher = isSuperAdmin || role === "Admin";
-  const isComm = isAdminOrHigher || role === "Comm";
+  const isComm = isAdminOrHigher || role === "Communication";
   const isHR = isAdminOrHigher || role === "HR";
   const isHE = isAdminOrHigher || role === "HE";
-  const isCPD = isAdminOrHigher || role === "CPD";
-
+  // "Post Vacancy",
+  // "Approve Applicants",
+  // "Screen Applicants",
+  // "Archive Vacancy",
   return (
     <div className="pb-4">
       <div className="admin-menu p-3">
@@ -44,25 +45,29 @@ function AdminMenu() {
             <Link to="/admin/new" className="list-group-item">
               Add New Admin
             </Link>
-            <Link to="/admin/contact" className="list-group-item">
-              See Feedback Messages
-            </Link>
           </>
         )}
 
         {/* Comm roles */}
-        {isComm && (
+        {isComm && privileges && (
           <>
-            <Link to="/admin/add-news" className="list-group-item">
-              Add News
-            </Link>
+            {privileges.includes("Post News") && (
+              <Link to="/admin/add-news" className="list-group-item">
+                Add News
+              </Link>
+            )}
+
+            {privileges.includes("Approve News") && (
+              <Link to="/admin/Approve-News" className="list-group-item">
+                Approve News
+              </Link>
+            )}
             <Link to="/admin/news" className="list-group-item">
               List of News
             </Link>
           </>
         )}
 
-        {/* Health tips (visible to all roles) */}
         {isHE && (
           <>
             <Link to="/admin/add-healthtip" className="list-group-item">
@@ -75,44 +80,47 @@ function AdminMenu() {
         )}
 
         {/* HR roles */}
-        {isHR && (
+        {isHR && privileges && (
           <>
-            <Link to="/admin/add-job" className="list-group-item">
-              Add Job
-            </Link>
+            {privileges.includes("Archive Vacancy") && (
+              <Link to="/admin/JobArchivePage" className="list-group-item">
+                Archive Vacancy
+              </Link>
+            )}
+
+            {privileges.includes("Post Vacancy") && (
+              <Link to="/admin/add-job" className="list-group-item">
+                Post Vacancy
+              </Link>
+            )}
+            {privileges.includes("Screen Applicants") && (
+              <Link to="/admin/applicant" className="list-group-item">
+                Screen Applicants
+              </Link>
+            )}
+            {privileges.includes("Manage Applicants") && (
+              <Link to="/admin/HRManagerApplicants" className="list-group-item">
+                Manager Applicants
+              </Link>
+            )}
+
             <Link to="/admin/all-job" className="list-group-item">
               List of Jobs
             </Link>
-            <Link to="/admin/applicant" className="list-group-item">
-              List of Applicants
-            </Link>
-          </>
-        )}
-
-        {/* CPD roles */}
-        {isCPD && (
-          <>
-            <Link to="/admin/add-cpd-news" className="list-group-item">
-              Add CPD News
-            </Link>
-            <Link to="/admin/cpd-news-list" className="list-group-item">
-              List of CPD News
-            </Link>
-         
-           <Link to="/admin/trainees" className="list-group-item">
-             <i className="fas fa-users"></i> Trainees info
-               </Link>
-           <Link to="/admin/trainees" className="list-group-item">
-             <i className="fas fa-users"></i> Trainees info
-               </Link>
-              <Link to="/admin/add-trainee" className="list-group-item">
-                Add Trainee
+            {privileges.includes("Show Applicants") && (
+              <Link to="/admin/applicant" className="list-group-item">
+                List of Applicants
               </Link>
-
-      
+            )}
           </>
         )}
 
+        <Link to="/admin/cpd/newCourse" className="list-group-item">
+          Add CPD Course
+        </Link>
+        <Link to="/admin/cpd/list" className="list-group-item">
+          List of CPD Courses
+        </Link>
         <Link to="/admin/video" className="list-group-item">
           Video
         </Link>
