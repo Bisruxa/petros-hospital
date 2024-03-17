@@ -32,9 +32,17 @@ CREATE TABLE IF NOT EXISTS `News` (
     `news_detail` TEXT NOT NULL,
     `news_description` TEXT,
     `news_link` VARCHAR(255),
-    `news_image_link` VARCHAR(255),
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Create NewsImages Table
+CREATE TABLE IF NOT EXISTS `NewsImages` (
+    `image_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `news_id` INT NOT NULL,
+    `image_link` VARCHAR(255) NOT NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (`news_id`) REFERENCES `News`(`news_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- Create Health Tips Table
@@ -98,18 +106,6 @@ VALUES
 ON DUPLICATE KEY UPDATE 
     `video_link` = VALUES(`video_link`);
 
-
--- Create contact Table
-CREATE TABLE IF NOT EXISTS `contact` (
-    `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `name` VARCHAR(255) NOT NULL,
-    `email` VARCHAR(255) NOT NULL,
-    `subject` VARCHAR(255) NOT NULL,
-    `message` TEXT NOT NULL,
-    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
 -- Create cpd_trainings Table
 CREATE TABLE IF NOT EXISTS `cpd_trainings` (
     `training_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -131,13 +127,11 @@ CREATE TABLE IF NOT EXISTS `training_schedule` (
     `course_name` VARCHAR(255) NOT NULL,
     `registration_start_date` DATE NOT NULL,
     `registration_end_date` DATE NOT NULL,
-    `registration_status` BOOLEAN DEFAULT FALSE,
     `course_start_date` DATE NOT NULL,
     `course_end_date` DATE NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (training_id) REFERENCES cpd_trainings(training_id),
-    FOREIGN KEY (course_name) REFERENCES cpd_trainings(course_name)
+    FOREIGN KEY (training_id) REFERENCES cpd_trainings(training_id)
 ) ENGINE=InnoDB;
 
 -- Create cpd_news Table
@@ -153,7 +147,7 @@ CREATE TABLE IF NOT EXISTS `cpd_news` (
 -- Create trainees Table
 CREATE TABLE IF NOT EXISTS `trainees` (
     `trainee_id` VARCHAR(36) NOT NULL PRIMARY KEY,
-    `email` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NOT NULL UNIQUE,
     `password` VARCHAR(255) NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -179,15 +173,13 @@ CREATE TABLE IF NOT EXISTS `trainees_info` (
 CREATE TABLE IF NOT EXISTS `courses` (
     `course_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `trainee_id` VARCHAR(36) NOT NULL,
-    `schedule_id` INT NOT NULL,
     `course_name` VARCHAR(255) NOT NULL,
-    `pri_score` VARCHAR(255),
-    `post_score` VARCHAR(255),
+    `pri_score` VARCHAR(255) NOT NULL,
+    `post_score` VARCHAR(255) NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (trainee_id) REFERENCES trainees(trainee_id),
-    FOREIGN KEY (course_name) REFERENCES cpd_trainings(course_name),
-    FOREIGN KEY (schedule_id) REFERENCES training_schedule(schedule_id)
+    FOREIGN KEY (course_name) REFERENCES cpd_trainings(course_name)
 ) ENGINE=InnoDB;
 
 -- Create trainees_status Table
@@ -196,9 +188,9 @@ CREATE TABLE IF NOT EXISTS `trainees_status` (
     `trainee_id` VARCHAR(36) NOT NULL,
     `course_name` VARCHAR(255) NOT NULL,
     `registration` VARCHAR(255) NOT NULL,
-    `pri_test` VARCHAR(255) ,
-    `post_test` VARCHAR(255) ,
-    `certificate` VARCHAR(255) ,
+    `pri_test` VARCHAR(255) NOT NULL,
+    `post_test` VARCHAR(255) NOT NULL,
+    `certificate` VARCHAR(255) NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (trainee_id) REFERENCES trainees(trainee_id),
