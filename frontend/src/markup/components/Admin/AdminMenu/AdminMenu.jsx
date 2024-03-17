@@ -6,7 +6,7 @@ import { useAuth } from "../../../../contexts/AuthContext";
 
 function AdminMenu() {
   const [role, setRole] = useState("");
-  const { user } = useAuth();
+  const { user, privileges } = useAuth();
 
   useEffect(() => {
     const token = user ? user.token : null;
@@ -44,9 +44,9 @@ function AdminMenu() {
             <Link to="/admin/new" className="list-group-item">
               Add New Admin
             </Link>
-            <Link to="/admin/contact" className="list-group-item">
+            {/* <Link to="/admin/contact" className="list-group-item">
               See Feedback Messages
-            </Link>
+            </Link> */}
           </>
         )}
 
@@ -59,6 +59,12 @@ function AdminMenu() {
             <Link to="/admin/news" className="list-group-item">
               List of News
             </Link>
+            <Link to="/admin/contact" className="list-group-item">
+              List of contact
+            </Link>
+            {/* <Link to="/admin//contact/:id" className="list-group-item">
+              List of details
+            </Link> */}
           </>
         )}
 
@@ -98,19 +104,15 @@ function AdminMenu() {
             <Link to="/admin/cpd-news-list" className="list-group-item">
               List of CPD News
             </Link>
-         
-            <Link to="/admin/add-trainee" className="list-group-item">
-                Add Trainee
-              </Link>
-
-           <Link to="/admin/trainees" className="list-group-item">
-             <i className="fas fa-users"></i> Trainees info
-               </Link>
-    
-      
           </>
         )}
 
+        <Link to="/admin/cpd/newCourse" className="list-group-item">
+          Add CPD Course
+        </Link>
+        <Link to="/admin/cpd/list" className="list-group-item">
+          List of CPD Courses
+        </Link>
         <Link to="/admin/video" className="list-group-item">
           Video
         </Link>

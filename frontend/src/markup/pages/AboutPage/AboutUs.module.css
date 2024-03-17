@@ -42,7 +42,7 @@
 .slider-content .btn {
   padding: 12px 25px;
   font-size: 16px;
-  background-color: #00A99E;
+  background-color :#00A99E;
   color: white;
   border-radius: 5px;
   text-transform: uppercase;
@@ -105,6 +105,7 @@ blockquote h2 {
 
 .post-details-content, blockquote p {
   font-size: 1.1rem;
+ 
 }
 
 /* Image section styling */
@@ -228,233 +229,140 @@ img.img-fluid {
 .blockquote-style .row {
   margin-top: 20px;
 }
-/* .wrapper {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-} */
+/* General Styles */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
-/* Hero Slider Section */
-/* .hero-slider {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-} */
+.carouselSection {
+  margin-bottom: 40px;
+}
 
-/* .swiper-container {
-  width: 100%;
-  height: 100%;
-} */
-
-/* .swiper-slide {
-  background-size: cover;
-  background-position: center center;
-  position: relative;
-  height: 100vh;
-} */
-
-/* .slider-content {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.carouselCaptionContent {
   text-align: center;
   color: white;
-} */
+  padding: 50px 20px;
+}
 
-/* .slider-content .title {
+.carouselTitle {
   font-size: 3rem;
   font-weight: bold;
-} */
+}
 
-/* .slider-content .btn {
+.carouselSubtitle {
+  font-size: 2rem;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.carouselButton {
+  font-size: 1.1rem;
   padding: 12px 25px;
-  font-size: 16px;
-  background-color :#00A99E;
-  color: white;
   border-radius: 5px;
-  text-transform: uppercase;
-  margin-top: 20px;
-  text-decoration: none;
-} */
+}
 
-/* .slider-content .btn:hover {
-  background-color: #00A99E;
-} */
+.carouselButton:hover {
+  background-color: #f44336;
+}
 
-/* About Section */
-/* .about-area {
+/* About Us Section */
+.about-area {
   padding: 60px 0;
   background-color: #f9f9f9;
-} */
+}
 
-/* .service-list-content {
-  background-color: #ffffff;
-  padding: 30px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-} */
-
-/* .title {
+.about-area .title {
+  color: #00796b;
   font-size: 2.5rem;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 30px;
-} */
+  margin-bottom: 25px;
+}
 
-/* .post-details-content .post-details-body .content {
+.post-details-content {
   font-size: 1.1rem;
-  line-height: 1.6;
+  line-height: 1.8;
   color: #555;
-} */
+}
 
-/* h5.title {
-  color: lightseagreen;
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-} */
+.about-area img {
+  width: 100%;
+  border-radius: 10px;
+}
 
-/* blockquote {
-  background: #f0f0f0;
-  padding: 20px;
-  border-left: 5px solid #00A99E;
-  font-style: italic;
-  margin-top: 40px;
-} */
-
-/* blockquote .row {
+/* Section for Left and Right Layout */
+.row {
   display: flex;
-  justify-content: space-between;
-} */
+  flex-wrap: wrap;
+}
 
-/* blockquote h2 {
-  font-size: 1.8rem;
-  color: #00A99E;
-} */
+.col-md-6 {
+  flex: 1;
+  padding: 15px;
+}
 
-/* .post-details-content, blockquote p {
+blockquote {
+  background-color: #fff;
+  padding: 20px;
+  border-left: 5px solid #00796b;
+  margin-bottom: 30px;
+}
+
+.blockquote-style {
   font-size: 1.1rem;
-} */
+  color: #555;
+}
 
-/* Image section styling */
-/* img.img-fluid {
+.blockquote-style h2 {
+  font-size: 2.2rem;
+  color: #00796b;
+  margin-bottom: 20px;
+}
+
+.blockquote-style p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+img.img-fluid {
+  border-radius: 10px;
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-} */
+}
 
-/* Responsive grid for the about section */
-/* .row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-} */
-
-/* .col-md-6 {
-  flex: 1 1 48%;
-  margin-bottom: 30px;
-} */
-
-/* .col-lg-12 {
-  flex: 1 1 100%;
-} */
-
-/* @media (max-width: 768px) {
-  .col-md-6 {
-    flex: 1 1 100%;
+/* Carousel Styling */
+@media (max-width: 768px) {
+  .carouselCaptionContent {
+    padding: 30px 15px;
   }
 
-  .slider-content .title {
+  .carouselTitle {
     font-size: 2rem;
   }
-  
-  .slider-content .btn {
-    padding: 10px 20px;
-    font-size: 14px;
-  }
-  
-  .blockquote h2 {
+
+  .carouselSubtitle {
     font-size: 1.5rem;
   }
-  
-  .blockquote p {
-    font-size: 1rem;
+
+  .carouselButton {
+    padding: 10px 20px;
   }
-  
-  .about-area {
-    padding: 40px 0;
+}
+
+@media (max-width: 576px) {
+  .carouselCaptionContent {
+    padding: 20px 10px;
   }
-} */
 
-/* Statistics and other small section adjustments */
-/* .statistics {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin-top: 40px;
-} */
+  .carouselTitle {
+    font-size: 1.5rem;
+  }
 
-/* .stat-item {
-  flex: 1 1 24%;
-  text-align: center;
-  margin: 20px 0;
-} */
+  .carouselSubtitle {
+    font-size: 1.2rem;
+  }
 
-/* .stat-item h3 {
-  font-size: 2.5rem;
-  color: #00A99E;
-} */
-
-/* .related-post {
-  margin-top: 30px;
-} */
-
-/* .post-item img {
-  width: 100%;
-  height: auto;
-} */
-
-/* Swiper Navigation buttons */
-/* .swiper-button-prev,
-.swiper-button-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 30px;
-  color: white;
-  z-index: 99;
-} */
-
-/* .swiper-button-prev {
-  left: 20px;
-} */
-
-/* .swiper-button-next {
-  right: 20px;
-} */
-
-/* .icofont-arrow-left,
-.icofont-arrow-right {
-  font-size: 30px;
-  color: #fff;
-} */
-
-/* Button Hover Effects */
-/* .btn-danger:hover {
-  background-color: #3bb9a9;
-} */
-
-/* Custom Styles for Blockquote */
-/* .blockquote-style {
-  margin-top: 40px;
-  padding: 30px;
-  background: #f7f7f7;
-  border-left: 5px solid #00a99e;
-  font-size: 1.1rem;
-} */
-
-/* .blockquote-style .row {
-  margin-top: 20px;
-} */
-
+  .carouselButton {
+    padding: 8px 15px;
+  }
+}

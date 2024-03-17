@@ -9,6 +9,14 @@ CREATE TABLE IF NOT EXISTS `Users` (
     `added_date` DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+
+CREATE TABLE IF NOT EXISTS `user_privileges` (
+    `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `user_id` INT NOT NULL,
+    `privilege` VARCHAR(255) NOT NULL,
+    FOREIGN KEY (`user_id`) REFERENCES `Users`(`user_id`) ON DELETE CASCADE
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 -- Insert default admin user
 INSERT INTO `Users` (`username`, `email`, `password_hashed`, `role`)
 VALUES 
@@ -69,6 +77,7 @@ CREATE TABLE IF NOT EXISTS `Applicant` (
     `additional_information` TEXT NOT NULL, 
     `cv_file_path` VARCHAR(255) NOT NULL, 
     `other_testimonials` VARCHAR(255) NOT NULL, 
+    `Status` VARCHAR(255) NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -88,18 +97,6 @@ VALUES
     ('test', 'https://www.youtube.com/watch?v=T8VqfQACMbM&t=511s')
 ON DUPLICATE KEY UPDATE 
     `video_link` = VALUES(`video_link`);
-
-
--- Create contact Table
-CREATE TABLE IF NOT EXISTS `contact` (
-    `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `name` VARCHAR(255) NOT NULL,
-    `email` VARCHAR(255) NOT NULL,
-    `subject` VARCHAR(255) NOT NULL,
-    `message` TEXT NOT NULL,
-    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
 
 -- Create cpd_trainings Table
 CREATE TABLE IF NOT EXISTS `cpd_trainings` (
@@ -122,13 +119,11 @@ CREATE TABLE IF NOT EXISTS `training_schedule` (
     `course_name` VARCHAR(255) NOT NULL,
     `registration_start_date` DATE NOT NULL,
     `registration_end_date` DATE NOT NULL,
-    `registration_status` BOOLEAN DEFAULT FALSE,
     `course_start_date` DATE NOT NULL,
     `course_end_date` DATE NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (training_id) REFERENCES cpd_trainings(training_id),
-    FOREIGN KEY (course_name) REFERENCES cpd_trainings(course_name)
+    FOREIGN KEY (training_id) REFERENCES cpd_trainings(training_id)
 ) ENGINE=InnoDB;
 
 -- Create cpd_news Table
@@ -170,15 +165,13 @@ CREATE TABLE IF NOT EXISTS `trainees_info` (
 CREATE TABLE IF NOT EXISTS `courses` (
     `course_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `trainee_id` VARCHAR(36) NOT NULL,
-    `schedule_id` INT NOT NULL,
     `course_name` VARCHAR(255) NOT NULL,
     `pri_score` VARCHAR(255) NOT NULL,
     `post_score` VARCHAR(255) NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (trainee_id) REFERENCES trainees(trainee_id),
-    FOREIGN KEY (course_name) REFERENCES cpd_trainings(course_name),
-    FOREIGN KEY (schedule_id) REFERENCES training_schedule(schedule_id)
+    FOREIGN KEY (course_name) REFERENCES cpd_trainings(course_name)
 ) ENGINE=InnoDB;
 
 -- Create trainees_status Table
@@ -195,3 +188,12 @@ CREATE TABLE IF NOT EXISTS `trainees_status` (
     FOREIGN KEY (trainee_id) REFERENCES trainees(trainee_id),
     FOREIGN KEY (course_name) REFERENCES cpd_trainings(course_name)
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS `contacts` (
+   `id` INT AUTO_INCREMENT PRIMARY KEY,
+   `name` VARCHAR(100) NOT NULL,
+   `email` VARCHAR(100) NOT NULL,
+   `subject` VARCHAR(255),
+   `message` TEXT NOT NULL,
+   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+   `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
