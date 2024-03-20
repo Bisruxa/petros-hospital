@@ -16,7 +16,6 @@ const cpdRoute = require("./cpd.routes");
 const cpdScheduleRoute = require("./cpdSchedule.routes");
 // Import the video router
 const videoRouter = require("./videos.routes");
-
 // Import the cpd news router
 const cpdNewsRouter = require("./cpd_news.routes");
 // Import the trainees sign-up route
@@ -26,6 +25,9 @@ const traineesSignInRoute = require("./traineesSignIn.routes.js");
 const traineeRouter = require("./trainee.toutes.js");
 const traineesInfoRoutes = require('./trainees_info.routes.js');
 
+// Import the contact router
+const contactRoutes = require("./contact.routes");  // <-- Add this line
+const researchPublicationRouter = require('./researchPublication.routes')
 // Use the routers in the main router
 // Use the sign-up route
 router.use(traineesSignUpRoute);
@@ -40,15 +42,18 @@ router.use(applicantRouter);
 router.use(traineeRouter);
 // Add the install router to the main router
 router.use(installRouter);
-// Add the jobs router to the main router
 router.use(jobsRouter);
-// Add the news routes to the main router
 router.use(newsRoutes);
-// Add the video routes to the main router
 router.use(videoRouter);
-// Add the health tip routes to the main router
 router.use(healthtipRouter);
-// Add the cpd news routes to the main router
+router.use(traineesSignUpRoute);
+router.use(cpdNewsRouter);
+router.use(traineesSignInRoute);
+
+// Use the contact routes for the /api/contact path // Ensure correct path
+router.use('/api', researchPublicationRouter);
+// Use the routes
+router.use('/api', contactRoutes); 
 router.use(cpdNewsRouter);
 
 // Export the router to be used in the main application file
