@@ -33,6 +33,7 @@ import About from "./markup/pages/AboutPage/About";
 import Contact from "./markup/pages/Contact/Contact.jsx";
 import CpdLogin from "./markup/pages/CpdLogin/cpd.jsx";
 import CpdLoginSignup from "./markup/pages/CpdLogin/SignUpSignIn.jsx";
+import TraineeAddForm from "./markup/components/Admin/Trainer/TraineeAddForm.jsx";
 
 import "./style/css/style.css";
 
@@ -59,11 +60,12 @@ import ApplicantForms from "./markup/pages/Jobs/ApplicationForm.jsx";
 import HealthTip from "./markup/pages/healthtips/HealthTip.jsx";
 import HealthTipDetail from "./markup/pages/healthtips/healthtipdetail/healthtipdetail.jsx";
 import HealthTipList from "./markup/components/Admin/HealthTipList/HealthTipList.jsx";
-import Test from "./markup/pages/test/test.jsx";
+import Test from "./markup/pages/test/Test.jsx";
 import CpdNews from "./markup/pages/CPD/Cpdnews.jsx";
 import TraineesDashboard from "./markup/components/TraineesDashboard/TraineesDashboard.jsx";
 // import CertificateGenerator from "./markup/components/TraineesDashboard/CertificateGenerator.jsx";
 import ContactForm from "./markup/pages/Contact/contactForm/ContactForm.jsx";
+import Test2 from "./markup/pages/test/Test2.jsx";
 function App() {
   // check if thr route is '/login' or not
   if (window.location.pathname === "/login") {
@@ -103,6 +105,7 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/cpd/" element={<CpdLogin />} />
         <Route path="/cpd/login" element={<CpdLoginSignup />} />
+         <Route path="/cpd/trainee-info" element={<TraineeAddForm  />} />
         <Route path="/healhtip" element={<HealthTip />}></Route>
 
          
@@ -155,6 +158,7 @@ function App() {
 
         <Route path="/admin/*" element={<AdminRoute />} />
         <Route path="/test" element={<Test />} />
+        <Route path="/test2" element={<Test2 />} />
       </Routes>
       {["/login", "/admin"].some((path) =>
         window.location.pathname.startsWith(path)
