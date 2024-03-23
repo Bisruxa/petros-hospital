@@ -14,7 +14,6 @@ function Login() {
   const handleSubmit = async () => {
     const formData = { email, password };
     const validationResult = SigninFormSchema.safeParse(formData);
-
     if (!validationResult.success) {
       const validationErrors = validationResult.error.errors.reduce(
         (acc, error) => {
@@ -66,10 +65,8 @@ function Login() {
               <div className="card-body px-5 text-center">
                 <div className="mb-md-5 mt-md-4 pb-5">
                   <div className="d-flex align-items-center justify-content-between">
-                    <a href="/" >
-                    <img style={{ width: "40%" }} src={logo} alt="" />
-                    </a>
                     <h1 className="fw-bold mb-2 text-uppercase">Login</h1>
+                    <img style={{ width: "40%" }} src={logo} alt="" />
                   </div>
                   <p className="text-white-50 m-3">
                     Enter your email and password!
