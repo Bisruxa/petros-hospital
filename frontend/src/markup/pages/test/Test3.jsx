@@ -19,12 +19,20 @@ function Test3({ courseName, onBack, id }) {
   const [userAnswers, setUserAnswers] = useState({});
   const [score, setScore] = useState(null);
   const [status, setStatus] = useState(null);
+  const [schedule, setSchedule] = useState(null);
   const [startCountdown, setStartCountdown] = useState(false);
-  console.log("userAnswers", Object.keys(userAnswers).length);
-  // console.log("results", results);
+  const [info, setInfo] = useState(null);
+
   useEffect(() => {
     const fetchTraining = async () => {
       try {
+        const traineeId = id;
+        const inforesponse = await fetch(
+          `${api_url}/api/trainee-info/${traineeId}`
+        );
+        const infodata = await inforesponse.json();
+        setInfo(infodata.data[0]);
+
         const response = await axios.get(
           `${api_url}/api/cpd/trainings/${courseName}`
         );
@@ -39,6 +47,16 @@ function Test3({ courseName, onBack, id }) {
         if (statusResponse?.data?.length > 0) {
           setStatus(statusResponse.data[0]);
         }
+        if (training.training_id) {
+          // get schadule by training id
+          const scheduleResponse = await axios.get(
+            `${api_url}/api/cpd/schedule/${training.training_id}`
+          );
+
+          if (scheduleResponse?.data?.length > 0) {
+            setSchedule(scheduleResponse.data[0]);
+          }
+        }
       } catch (err) {
         console.error("Error fetching training:", err);
         setError("Failed to fetch training. Please try again.");
@@ -48,6 +66,20 @@ function Test3({ courseName, onBack, id }) {
     };
     fetchTraining();
   }, [courseName]);
+
+  useEffect(() => {
+    const scheduleResponse = async () => {
+      if (training?.training_id) {
+        const scheduleResponse = await axios.get(
+          `${api_url}/api/cpd/schedule/${training.training_id}`
+        );
+        if (scheduleResponse) {
+          setSchedule(scheduleResponse.data);
+        }
+      }
+    };
+    scheduleResponse();
+  }, [training]);
 
   const selectCourse = async (type) => {
     try {
@@ -100,7 +132,6 @@ function Test3({ courseName, onBack, id }) {
     }
   };
 
-
   const updateStatus = async (status) => {
     try {
       const response = await axios.put(
@@ -109,8 +140,7 @@ function Test3({ courseName, onBack, id }) {
       );
       if (response.status === 200) {
         setStatus(response.data[0]);
-        console.log("Status updated successfully");
-        console.log("updated status", response.data[0]);
+
         setStartCountdown(true);
       }
     } catch (error) {
@@ -125,73 +155,67 @@ function Test3({ courseName, onBack, id }) {
     }));
   };
 
-const updateResults = (testType, totalScore) => {
-  const resultKey = testType === "post_test" ? "post_score" : "pri_score";
-  const updatedResults = { [resultKey]: totalScore };
+  const updateResults = (testType, totalScore) => {
+    const resultKey = testType === "post_test" ? "post_score" : "pri_score";
+    const updatedResults = { [resultKey]: totalScore };
 
-  // Call storeResults directly with updated results
-  storeResults(updatedResults);
-};
+    // Call storeResults directly with updated results
+    storeResults(updatedResults);
+  };
 
+  const storeResults = async (result) => {
+    try {
+      const response = await axios.put(
+        `${api_url}/api/cpdResult/update/${id}/${courseName}`,
+        result
+      );
+      if (response.status === 200) {
+      }
+    } catch (error) {
+      console.error("Error updating status:", error);
+    }
+  };
 
- const storeResults = async (result) => {
-   console.log("resulttttttttt", result);
-   try {
-     const response = await axios.put(
-       `${api_url}/api/cpdResult/update/${id}/${courseName}`,
-       result
-     );
-     if (response.status === 200) {
-       console.log("Status updated successfully");
-       console.log("Updated status:", response.data[0]);
-     }
-   } catch (error) {
-     console.error("Error updating status:", error);
-   }
- };
+  const handleFinish = (testType) => {
+    // Determine current questions
+    const currentQuestions =
+      priQuestion.length > 0 ? priQuestion : postQuestion;
 
- const handleFinish = (testType) => {
-   // Determine current questions
-   const currentQuestions = priQuestion.length > 0 ? priQuestion : postQuestion;
+    // Calculate total score
+    const totalScore = currentQuestions.reduce((score, question, index) => {
+      const correctAnswer = question["Correct Answer"];
+      const userAnswer = userAnswers[index];
+      const userAnswerLetter = userAnswer
+        ? userAnswer.charAt(userAnswer.length - 1)
+        : null;
 
-   // Calculate total score
-   const totalScore = currentQuestions.reduce((score, question, index) => {
-     const correctAnswer = question["Correct Answer"];
-     const userAnswer = userAnswers[index];
-     const userAnswerLetter = userAnswer
-       ? userAnswer.charAt(userAnswer.length - 1)
-       : null;
+      return score + (userAnswerLetter === correctAnswer ? 1 : 0);
+    }, 0);
 
-     return score + (userAnswerLetter === correctAnswer ? 1 : 0);
-   }, 0);
+    // Update score state
+    setScore(totalScore);
 
-   // Update score state
-   setScore(totalScore);
-   console.log("scorrr", totalScore);
+    // Determine certification status
+    const certificationResult =
+      testType === "post_test" && totalScore >= training?.minimum_score
+        ? "passed"
+        : "failed";
 
-   // Determine certification status
-   const certificationResult =
-     testType === "post_test" && totalScore >= training?.minimum_score
-       ? "passed"
-       : "failed";
+    // Update status based on testType
+    const updatedStatus = {
+      ...status,
+      [`${testType}`]: "completed",
+      ...(testType === "post_test" && { certificate: certificationResult }),
+    };
 
-   // Update status based on testType
-   const updatedStatus = {
-     ...status,
-     [`${testType}`]: "completed",
-     ...(testType === "post_test" && { certificate: certificationResult }),
-   };
+    updateStatus(updatedStatus);
 
-   updateStatus(updatedStatus);
-
-   // Update results and store them directly
-   const resultKey = testType === "post_test" ? "post_score" : "pri_score";
-   const updatedResults = { [resultKey]: totalScore };
-   storeResults(updatedResults);
-updateResults(testType, totalScore);
-   console.log("Updated status:", testType);
- };
-
+    // Update results and store them directly
+    const resultKey = testType === "post_test" ? "post_score" : "pri_score";
+    const updatedResults = { [resultKey]: totalScore };
+    storeResults(updatedResults);
+    updateResults(testType, totalScore);
+  };
 
   if (loading) return <p>Loading...</p>;
   if (error) return <ErrorDisplay error={error} />;
@@ -203,7 +227,13 @@ updateResults(testType, totalScore);
       ) : (
         <>
           <h2>Course Details</h2>
-          <TestSelection onSelect={selectCourse} status={status} />
+          <TestSelection
+            onSelect={selectCourse}
+            status={status}
+            info={info}
+            credits={training.credits}
+            schedule={schedule}
+          />
         </>
       )}
       {typeError && <ErrorDisplay error={typeError} />}
