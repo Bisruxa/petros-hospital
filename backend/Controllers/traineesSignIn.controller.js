@@ -5,7 +5,7 @@ const jwtSecret = process.env.JWT_SECRET;
 async function signIn(req, res) {
   try {
     const { email, password } = req.body;
-
+    console.log(email);
     // Validate required fields
     if (!email || !password) {
       return res.status(400).json({
@@ -19,7 +19,7 @@ async function signIn(req, res) {
       email,
       password,
     });
-
+    console.log(signInResponse);
     if (signInResponse.status === "fail") {
       return res.status(403).json(signInResponse);
     }
@@ -38,6 +38,7 @@ async function signIn(req, res) {
     return res.status(200).json({
       status: "success",
       message: "Trainee logged in successfully!",
+
       data: {
         token,
         trainee: {
